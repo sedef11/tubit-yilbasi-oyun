@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>TÜBİT Kış Festivali — Şekerleri Yakala, Noel Baba'ya Koş!</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="badge">TÜBİT Kış Festivali</span>
+        <h1>Şekerleri Yakala, Noel Baba'ya Koş!</h1>
+      </div>
+      <div class="hud">
+        <div class="hud-box">
+          <span class="hud-label">Oyuncu</span>
+          <strong id="hudPlayer">-</strong>
+        </div>
+        <div class="hud-box">
+          <span class="hud-label">Süre / Hedef</span>
+          <strong id="hudTime">0.00 / 300 sn</strong>
+        </div>
+        <div class="hud-box">
+          <span class="hud-label">Hız</span>
+          <strong id="hudSpeed">1.0x</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="game-panel">
+        <canvas id="gameCanvas" width="540" height="680"></canvas>
+
+        <!-- Adım 1: Oyuncu Bilgileri -->
+        <div id="infoModal" class="overlay">
+          <div class="card">
+            <h2>Oyuna Başla</h2>
+            <p class="subtitle">Önce bilgilerini gir, sonra karakterini seçip Noel Baba'ya koş!</p>
+            <form id="playerForm">
+              <div class="form-row">
+                <label for="ad">Ad</label>
+                <input id="ad" name="ad" type="text" placeholder="Örn: Ayşe" required />
+              </div>
+              <div class="form-row">
+                <label for="soyad">Soyad</label>
+                <input id="soyad" name="soyad" type="text" placeholder="Örn: Yılmaz" required />
+              </div>
+              <div class="form-row">
+                <label for="numara">Numara</label>
+                <input id="numara" name="numara" type="text" placeholder="Örn: 123456" required />
+              </div>
+              <button type="submit" class="btn-primary">Karakter Seç →</button>
+            </form>
+            <p class="controls-hint">Kontroller: <strong>← / →</strong> veya <strong>A / D</strong> ile şerit değiştir</p>
+          </div>
+        </div>
+
+        <!-- Adım 2: Karakter Seçim Ekranı -->
+        <div id="charModal" class="overlay hidden">
+          <div class="card">
+            <h2>Karakterini Seç</h2>
+            <p id="charGreeting" class="subtitle">Pist seni bekliyor!</p>
+            <div class="character-grid" id="characterGrid"></div>
+            <div class="actions">
+              <button id="backToInfoBtn" type="button" class="btn-secondary">← Bilgileri Düzenle</button>
+              <button id="startWithCharBtn" type="button" class="btn-primary">Koşuyu Başlat</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Yanma / Bitiş Ekranı -->
+        <div id="gameOverModal" class="overlay hidden">
+          <div class="card">
+            <h2 id="gameOverTitle">Yandın!</h2>
+            <p id="gameOverText" class="subtitle">0.00 saniye dayandın.</p>
+            <p id="saveStatus" class="status-text">Skor kaydediliyor...</p>
+            <div class="actions">
+              <button id="retrySameBtn" type="button" class="btn-primary">Tekrar Oyna</button>
+              <button id="newPlayerBtn" type="button" class="btn-secondary">Yeni Oyuncu</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="leaderboard-panel">
+        <div class="panel-header">
+          <h2>Liderlik Tablosu</h2>
+          <button id="refreshBtn" type="button" class="btn-ghost">Yenile</button>
+        </div>
+        <ol id="leaderboardList" class="leaderboard-list">
+          <li class="empty">Henüz kayıt yok.</li>
+        </ol>
+      </aside>
+    </main>
+  </div>
+
+  <script src="js/game.js"></script>
+</body>
+</html>
